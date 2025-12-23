@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knee Osteoarthritis Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Knee Osteoarthritis Detection</h1>
+        <p>Upload a knee X-ray image to check for osteoarthritis and its severity grade.</p>
+        
+        <form class="upload-form" method="POST" enctype="multipart/form-data">
+            <div class="file-input">
+                <input type="file" name="file" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn">Analyze X-ray</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Knee Osteoarthritis Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Analysis Results</h1>
+        
+        <div class="result-container">
+            <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded X-ray" class="result-image">
+            
+            <div class="prediction {{ 'grade' + class_id|string if class_id > 0 else 'healthy' }}">
+                <h2>
+                    {% if class_id == 0 %}
+                        No Osteoarthritis Detected
+                    {% else %}
+                        Osteoarthritis Detected: Grade {{ class_id }}
+                    {% endif %}
+                </h2>
+                <p>{{ description }}</p>
+                <p class="confidence">Confidence: {{ confidence }}%</p>
+            </div>
+            
+            <a href="{{ url_for('index') }}" class="back-link">Analyze another X-ray</a>
+        </div>
+    </div>
+</body>
+</html>
