@@ -18,7 +18,10 @@ ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
 
 # Initialize Groq client
 try:
-    client = Groq(api_key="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")
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise ValueError("GROQ_API_KEY not set")
+    client = Groq(api_key=api_key)
     GROQ_ENABLED = True
 except Exception as e:
     print(f"Groq initialization failed: {e}")
@@ -75,7 +78,7 @@ def predict_oa(image_path):
     predicted_class = np.argmax(prediction, axis=1)[0]
     confidence = np.max(prediction) * 100
     return predicted_class, confidence, class_info[predicted_class]["description"]
-w
+
 def get_recommendation(grade):
     if not GROQ_ENABLED:
         return class_info[grade]["fallback_recommendation"]
